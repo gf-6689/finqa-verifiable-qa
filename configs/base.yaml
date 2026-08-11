@@ -1,0 +1,34 @@
+project:
+  name: finqa-verifiable-qa
+  version: v1-core
+
+reproducibility:
+  seed: 42
+  deterministic: true
+
+paths:
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed
+  reports_dir: reports
+  artifacts_dir: artifacts
+  logs_dir: logs
+
+data:
+  dataset_name: FinQA
+  preserve_official_splits: true
+  train_split: train
+  validation_split: dev
+  test_split: test
+
+evaluation:
+  retrieval_k:
+    - 1
+    - 3
+    - 5
+    - 10
+  checkpoint_selection_metric: dev_mrr
+  test_for_tuning: false
+
+runtime:
+  device: cuda
+  dtype: float16
