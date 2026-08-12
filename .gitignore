@@ -31,3 +31,6 @@ artifacts/checkpoints/*
 logs/*
 !logs/.gitkeep
 *.log
+
+# Isolated Git worktrees
+.worktrees/
