@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from pathlib import Path
 
 VALID_SPLITS = ("train", "dev", "test")
@@ -69,3 +70,7 @@ def load_split(
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def extract_operator(program: str) -> list[str]:
+    return re.findall(r"([A-Za-z_][A-Za-z0-9_]*)\s*\(", program)
